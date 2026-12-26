@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa 3D: Midnight Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scene-container"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hud-panel">
+            <div class="label">ส่งของขวัญแล้ว</div>
+            <div class="value" id="delivered-count">0 / 8</div>
+        </div>
+        <div class="hud-panel center">
+            <div class="label">คืนที่ (NIGHT) & เวลา</div>
+            <div class="value gold">
+                <span id="night-count">1</span>
+                <span class="sep">|</span>
+                <span id="timer-text">90s</span>
+            </div>
+        </div>
+        <div class="hud-panel right">
+            <div class="label">คะแนน & คอมโบ</div>
+            <div class="value green">
+                <span id="score-text">0</span>
+                <small id="combo-text">x1</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มควบคุมด่วน -->
+    <div id="top-actions">
+        <button id="sound-btn" class="icon-btn" type="button" title="เปิด/ปิดเสียง">🔊 เสียง</button>
+        <button id="restart-top-btn" class="icon-btn" type="button" title="เริ่มใหม่">↻ รีเซ็ต</button>
+    </div>
+
+    <!-- มินิแมปวงกลมมุมล่างขวา -->
+    <div id="minimap-wrap" aria-label="มินิแมปแสดงตำแหน่งบ้านเป้าหมาย">
+        <canvas id="minimap-canvas" width="176" height="176"></canvas>
+        <div class="minimap-badge">N</div>
+    </div>
+
+    <!-- แถบสถานะ Dash -->
+    <div id="dash-bar-wrap">
+        <span>DASH (Shift)</span>
+        <div class="dash-track"><div id="dash-fill"></div></div>
+    </div>
+
+    <!-- ตัวช่วยบอกระยะและปุ่มส่ง -->
+    <div id="objective-banner">กำลังโหลดเมืองหิมะ...</div>
+
+    <!-- Start Overlay -->
+    <div id="start-overlay" class="overlay">
+        <div class="card">
+            <h1>SANTA 3D</h1>
+            <p class="subtitle">ตระเวนส่งของขวัญตามบ้านก่อนหมดเวลาในคืนหิมะตก</p>
+            <div class="controls">
+                <div><b>W A S D / ลูกศร</b> : วิ่งไปตามถนน</div>
+                <div><b>Shift</b> : พุ่งเร่งความเร็ว (Dash)</div>
+                <div><b>ลากเมาส์ / Scroll</b> : หมุนมุมกล้องและซูม 3D</div>
+                <div><b>E / คลิกซ้าย</b> : โยนของขวัญเข้าบ้านเป้าหมาย</div>
+                <div><b>มินิแมปมุมขวา</b> : จุดทอง = บ้านเป้าหมาย</div>
+            </div>
+            <button id="start-btn" class="btn" type="button">ออกเดินทางส่งของขวัญ</button>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+        <div class="card">
+            <h1 class="gameover-title">หมดเวลา!</h1>
+            <p class="subtitle">รุ่งเช้ามาถึงก่อนส่งครบทุกบ้าน</p>
+            <div class="summary">
+                <div>คืนที่ไปถึง: <b id="final-night">1</b></div>
+                <div>คะแนนรวม: <b id="final-score">0</b></div>
+                <div>สถิติสูงสุด: <b id="best-score">0</b></div>
+            </div>
+            <button id="retry-btn" class="btn" type="button">เล่นใหม่อีกครั้ง</button>
+        </div>
+    </div>
+
+    <!-- Round Clear Toast -->
+    <div id="toast" class="toast hidden">ครบทุกบ้านแล้ว! เตรียมเข้าสู่คืนถัดไป...</div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
